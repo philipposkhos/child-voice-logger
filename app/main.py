@@ -106,6 +106,11 @@ def pwa_manifest():
 def pwa_service_worker():
     return FileResponse(STATIC_DIR / "sw.js", media_type="application/javascript")
 
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(STATIC_DIR / "icons" / "icon-192.png", media_type="image/png")
+
 def get_lang(request: Request) -> str:
     """根據瀏覽器 Accept-Language 判斷語言"""
     lang_header = request.headers.get("accept-language", "")
